@@ -2,28 +2,43 @@
 import React, { useState } from 'react';
 
 const computerParts = [
+  // PROCESSORS
   { id: 1, name: 'AMD Ryzen 9 7950X', price: 549, category: 'Processors', image: '/image.png' },
   { id: 7, name: 'AMD Ryzen 7 7800X3D', price: 449, category: 'Processors', image: 'https://easypc.com.ph/cdn/shop/files/AMD_RYZEN_7_7800X3D-a_2048x.jpg?v=1696489322' },
   { id: 8, name: 'AMD Ryzen 9 9900X3D', price: 649, category: 'Processors', image: 'https://www.amd.com/content/dam/amd/en/images/products/processors/ryzen/3021650-ryzen-9-9900x3d-product.jpg' },
+  { id: 23, name: 'AMD Ryzen 5 5500', price: 95, category: 'Processors', image: '/ryzen5500.webp' },
+  { id: 24, name: 'Intel Core i9 14th Gen', price: 589, category: 'Processors', image: '/intelcore14thgen.webp' },
+
+  // GPU
   { id: 2, name: 'MSI GeForce RTX 5090 SUPRIM', price: 1999, category: 'GPU', image: 'https://asset.msi.com/resize/image/global/product/product_173710004234f04a0f44dd01f025e8bee23592ca90.png62405b38c58fe0f07fcef2367d8a9ba1/1024.png' },
   { id: 3, name: 'MSI GeForce RTX 3060 Ti', price: 429, category: 'GPU', image: 'https://asset.msi.com/resize/image/global/product/product_16104454757940f0dbb993afae043f2c5eb3cb0cc0.png62405b38c58fe0f07fcef2367d8a9ba1/1024.png' },
   { id: 19, name: 'NVIDIA RTX 4070 FE', price: 599, category: 'GPU', image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRfHqmDP_o8tIskSxyUCoP3UHzpzAvAamtbw&s' },
+  { id: 25, name: 'MSI GeForce RTX 3060', price: 329, category: 'GPU', image: '/rtx3060.webp' },
+  { id: 26, name: 'NVIDIA RTX 5080', price: 999, category: 'GPU', image: '/rtx5080.webp' },
+  { id: 27, name: 'NVIDIA RTX 5060', price: 399, category: 'GPU', image: '/rtx5060.webp' },
+
+  // STORAGE
   { id: 5, name: 'Aorus 2TB NVMe Gen4 SSD', price: 165, category: 'Storage', image: '/22026.png' },
   { id: 10, name: 'Kingston NV3 NVMe SSD', price: 45, category: 'Storage', image: 'https://media.kingston.com/kingston/product/SNV3S_500GB_pkg-zm-lg.jpg' },
   { id: 20, name: 'Kingston FURY RAM', price: 85, category: 'Storage', image: 'https://down-ph.img.susercontent.com/file/ph-11134201-23030-novafbb2vqov03.webp' },
+
+  // MOUSE
   { id: 14, name: 'Logitech G Pro X Superlight 2', price: 159, category: 'Mouse', image: 'https://down-ph.img.susercontent.com/file/cn-11134207-820l4-mkc42ykraozre8.webp' },
   { id: 21, name: 'VXE Dragonfly R1 Wireless', price: 42, category: 'Mouse', image: 'https://down-ph.img.susercontent.com/file/ph-11134207-81ztc-mfuv8ekevm6lf0@resize_w450_nl.webp' },
   { id: 22, name: 'Logitech G304 Lightspeed', price: 38, category: 'Mouse', image: 'https://down-ph.img.susercontent.com/file/ph-11134207-7ra0s-mdv5wrd2qb6i56.webp' },
+
+  // KEYBOARD
   { id: 16, name: 'Attack Shark K85', price: 89, category: 'Keyboard', image: 'https://down-ph.img.susercontent.com/file/cn-11134207-820l4-mkaun4m6cttyd6.webp' },
-  { id: 17, name: 'Aula F75 Mechanical', price: 65, category: 'Keyboard', image: 'https://down-ph.img.susercontent.com/file/cn-11134207-7r98o-lyvvbmfxom0j43.webp' },
-  { id: 18, name: 'Zifriend ZA68 Mechanical', price: 45, category: 'Keyboard', image: 'https://down-ph.img.susercontent.com/file/sg-11134201-7ra1l-m58dip90echsb7@resize_w450_nl.webp' }
+  { id: 17, name: 'Aula F75 Mechanical', price: 65, category: 'Keyboard', image: '/aulamechanicalkeyboard.webp' },
+  { id: 18, name: 'Zifriend ZA68 Mechanical', price: 45, category: 'Keyboard', image: 'https://down-ph.img.susercontent.com/file/sg-11134201-7ra1l-m58dip90echsb7@resize_w450_nl.webp' },
+  { id: 28, name: 'KT8 Mechanical Keyboard', price: 75, category: 'Keyboard', image: '/kt8mechanicalkeyboard.webp' }
 ];
 
 export default function Home() {
   const [activeCategory, setActiveCategory] = useState('Processors');
   const [cart, setCart] = useState([]);
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
-  const [searchQuery, setSearchQuery] = useState(''); // Initialized as empty string
+  const [searchQuery, setSearchQuery] = useState('');
 
   const filteredProducts = computerParts.filter(part => 
     part.category === activeCategory && 
@@ -60,7 +75,7 @@ export default function Home() {
               key={cat} 
               onClick={() => {
                 setActiveCategory(cat);
-                setSearchQuery(''); // CLEAR SEARCH KAPAG NAGPALIT NG CATEGORY
+                setSearchQuery('');
               }}
               className={`w-full text-left px-5 py-3 rounded-xl text-[11px] font-black transition-all uppercase tracking-widest
                 ${activeCategory === cat ? 'bg-blue-600 text-white' : 'text-slate-500 hover:text-white'}`}

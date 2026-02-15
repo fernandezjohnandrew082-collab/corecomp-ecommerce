@@ -1,7 +1,20 @@
 "use client"; 
 import React, { useState } from 'react';
 
-const computerParts = [
+// 1. DEFINING TYPES (Para hindi mag-error sa Vercel build)
+interface ComputerPart {
+  id: number;
+  name: string;
+  price: number;
+  category: string;
+  image: string;
+}
+
+interface CartItem extends ComputerPart {
+  cartId: number;
+}
+
+const computerParts: ComputerPart[] = [
   // PROCESSORS
   { id: 1, name: 'AMD Ryzen 9 7950X', price: 549, category: 'Processors', image: '/image.png' },
   { id: 7, name: 'AMD Ryzen 7 7800X3D', price: 449, category: 'Processors', image: 'https://easypc.com.ph/cdn/shop/files/AMD_RYZEN_7_7800X3D-a_2048x.jpg?v=1696489322' },
@@ -36,7 +49,7 @@ const computerParts = [
 
 export default function Home() {
   const [activeCategory, setActiveCategory] = useState('Processors');
-  const [cart, setCart] = useState([]);
+  const [cart, setCart] = useState<CartItem[]>([]); // Typed as CartItem array
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -45,12 +58,16 @@ export default function Home() {
     part.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const handleAddToCart = (item) => {
-    const itemWithId = { ...item, cartId: Date.now() + Math.random() };
+  // FIXED: Added ComputerPart type to the 'item' parameter
+  const handleAddToCart = (item: ComputerPart) => {
+    const itemWithId: CartItem = { 
+      ...item, 
+      cartId: Date.now() + Math.random() 
+    };
     setCart((prev) => [...prev, itemWithId]);
   };
 
-  const handleRemoveFromCart = (cartId) => {
+  const handleRemoveFromCart = (cartId: number) => {
     setCart((prev) => prev.filter(item => item.cartId !== cartId));
   };
 
@@ -121,7 +138,7 @@ export default function Home() {
             <button onClick={() => setIsSidebarOpen(!isSidebarOpen)} className="p-3 bg-white shadow-sm rounded-2xl border border-slate-100">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
             </button>
-            <h1 className="text-5xl font-black text-[#0f172a] tracking-tighter">CORECOMP</h1>
+            <h1 className="text-5xl font-black text-[#0f172a] tracking-tighter text-shadow">CORECOMP</h1>
           </div>
 
           <div className="flex items-center gap-6">
